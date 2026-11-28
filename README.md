@@ -4,6 +4,14 @@
 
 Standalone manifest types, JSON Schema and authoring tools. The Renzu desktop application and backend are not included.
 
+## Install
+
+After the first npm release:
+
+```sh
+npm install --save-dev @renzu/extension-sdk
+```
+
 ```ts
 import {defineExtension, validateManifest} from '@renzu/extension-sdk';
 ```
@@ -20,4 +28,8 @@ Use `@renzu/extension-sdk/schema.json` in your editor to associate a JSON file w
 
 Version 1 supports metadata queries and declarative widgets. It cannot run arbitrary React, shell, npm or WASM code in Renzu. A separate isolated runtime is required for a future executable UI format.
 
-The native app is the final security boundary; the SDK's checks are authoring assistance. Package scope and license are pending confirmation before first publication.
+The native app is the final security boundary; the SDK's checks are authoring assistance.
+
+## License
+
+MIT. See [LICENSE](LICENSE). This license covers this package; it does not license the Renzu desktop application or hosted services.
