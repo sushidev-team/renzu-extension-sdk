@@ -8,7 +8,7 @@ permissions:
   pull-requests: write
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-latest' }}
     outputs:
       created: ${{ steps.release.outputs.release_created }}
       tag: ${{ steps.release.outputs.tag_name }}
@@ -21,7 +21,7 @@ jobs:
   npm:
     needs: release
     if: needs.release.outputs.created == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       id-token: write
